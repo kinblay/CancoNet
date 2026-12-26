@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CançoNet</title>
+<title>CançoNet · Endevina la cançó</title>
+<meta name="description" content="Prova tres preguntes de música en català o juga una partida de deu nivells.">
+<meta property="og:title" content="CançoNet · Quantes n’encertes?">
+<meta property="og:description" content="Tres preguntes de música en català. Comparteix el teu resultat i repta els amics.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://canconet.net/icon-512.png">
+<meta property="og:locale" content="ca_ES">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#D4A017">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,24 +22,25 @@
 (async function(){
   const params = new URLSearchParams(window.location.search);
   if(params.get('reset') === '1'){
+    if(!document.body)await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
     document.body.style.cssText = 'background:#08080f;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:20px';
     document.body.innerHTML = '<div><div style="font-size:2rem;margin-bottom:12px">🔄</div><div style="font-size:1rem;font-weight:700;margin-bottom:8px">Netejant el cau...</div><div style="font-size:.82rem;color:#94a3b8">Un moment</div></div>';
     try{
       // Desregistrar totes les Service Workers de CançoNet
       if('serviceWorker' in navigator){
         const regs = await navigator.serviceWorker.getRegistrations();
-        for(const reg of regs) await reg.unregister();
+        for(const reg of regs) if(reg.scope===location.origin+'/')await reg.unregister();
       }
       // Esborrar tots els caus de CançoNet
       const keys = await caches.keys();
-      await Promise.all(keys.map(k => caches.delete(k)));
+      await Promise.all(keys.filter(k=>/^canconet-v[0-9]+$/.test(k)).map(k => caches.delete(k)));
     }catch(e){}
     // Redirigir a la pàgina principal neta
     document.body.innerHTML = '<div><div style="font-size:2rem;margin-bottom:12px">✅</div><div style="font-size:1rem;font-weight:700;margin-bottom:8px">Fet!</div><div style="font-size:.82rem;color:#94a3b8;margin-bottom:16px">La memòria cau s\'ha netejat correctament</div><a href="/" style="background:#D4A017;color:#000;padding:12px 28px;border-radius:10px;font-weight:700;text-decoration:none;font-size:.95rem">Obrir CançoNet →</a></div>';
     return;
   }
   // Registre normal de SW
-  if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'));
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 })();
 </script>
 <script>
@@ -253,13 +261,14 @@ label{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:1px
 </div>
 
 <div id="s-login" class="scr">
-  <div class="logo">Cançó<b>Net</b></div>
+  <div class="logo">Canço<b>Net</b></div>
   <div class="sub" id="login-sub">🎵 Endevina la cançó catalana</div>
   <div class="card" id="login-card-email">
     <div style="text-align:center;margin-bottom:18px"><div style="font-size:2.5rem;margin-bottom:8px">🎵</div><div style="font-weight:700;font-size:1.1rem;margin-bottom:6px" id="login-title">Entra a CançoNet</div><div style="font-size:.82rem;color:var(--muted);line-height:1.7" id="login-desc">Posa el teu correu i et enviarem un codi de 8 dígits.</div></div>
     <div class="field"><label id="login-lbl-email">Correu electrònic</label><input id="login-email" type="email" placeholder="correu@exemple.com" autocomplete="email"></div>
     <button class="btn btn-gold" id="login-btn" onclick="onSendOtp()">Enviar codi 🎵</button>
     <div style="text-align:center;margin-top:10px"><span style="font-size:.75rem;color:var(--muted)" id="login-privacy">En entrar acceptes les condicions d'ús</span></div>
+    <button class="btn btn-ghost" onclick="startExpress()">Prova el repte exprés sense registre</button>
     <div id="debug-reset-btn" style="display:none;margin-top:16px;text-align:center">
       <button onclick="debugResetSession()" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:8px 16px;color:#ef4444;font-size:.75rem;cursor:pointer">🛠️ Reset sessió (debug)</button>
     </div>
@@ -280,21 +289,69 @@ label{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:1px
 
 <div id="s-splash" class="scr on" onclick="skipSplash()">
   <div class="splash-bg"></div>
-  <div class="splash-inner"><div class="splash-logo">Cançó<b>Net</b></div><div class="splash-sub">🎵 Endevina la cançó</div><div class="splash-tap">Toca per continuar</div></div>
+  <div class="splash-inner"><div class="splash-logo">Canço<b>Net</b></div><div class="splash-sub">🎵 Endevina la cançó</div><div class="splash-tap">Toca per continuar</div></div>
+</div>
+
+<style>
+#s-express{padding:clamp(18px,5vh,58px) 20px 34px;background:radial-gradient(ellipse at 86% 6%,#242243,transparent 52%),#0b0b1c;color:#fff9ea}
+.ex-inner{width:min(100%,480px)}
+.ex-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:clamp(20px,4vh,40px)}
+.ex-brand{font-weight:950;letter-spacing:-1px;font-size:1.55rem;color:#ffc834}.ex-brand span{color:#ff6960}
+.ex-back{border:0;background:none;font:inherit;color:#c0c5de;cursor:pointer;padding:12px 0}
+#ex-steps{display:flex;gap:7px;margin:12px 0 24px}#ex-steps i{flex:1;background:#35364e;height:5px;border-radius:4px}#ex-steps .current{background:#ffcf32}#ex-steps .hit{background:#55efbc}#ex-steps .miss{background:#ff726b}
+.ex-topline{color:#ffcf32;letter-spacing:1.5px;font-weight:800;font-size:.81rem;text-transform:uppercase}
+#ex-title{font-size:clamp(1.7rem,7.3vw,2.4rem);line-height:1.13;text-wrap:balance;letter-spacing:-.03em;margin:12px 0 20px;outline:none}
+.ex-opt{width:100%;display:flex;align-items:center;text-align:left;background:#27273f;border:2px solid transparent;color:#fff9ea;cursor:pointer;gap:14px;padding:13px;border-radius:16px;margin:11px 0;font:inherit;font-weight:750;line-height:1.22;font-size:1.08rem}
+.ex-opt span{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:50%;background:#434360}
+.ex-opt:focus-visible,.ex-back:focus-visible,#s-express .btn:focus-visible{outline:3px solid #ffcf32;outline-offset:3px}
+.ex-opt:disabled{opacity:.68;cursor:default}.ex-opt.correct{opacity:1;background:#55efbc;color:#0b0b1c}.ex-opt.correct span{background:#0b0b1c;color:#55efbc}
+.ex-opt.wrong{opacity:1;border-color:#ff726b}
+#ex-hint{margin:17px 0 10px;color:#d0d5ee;font-size:1rem;line-height:1.46}
+#s-express .btn{width:100%;margin:12px 0 0}#s-express .btn-gold{background:#ffcf32;color:#0b0b1c}
+.ex-micro{font-size:.84rem;text-align:center;color:#aab1cc;line-height:1.5;margin:18px 0 0}
+.ex-invite{margin-top:20px;max-width:460px;width:100%;font-size:1rem;color:#fff9ea;border:1px solid #655527;background:#191827}
+#ex-copy{background:#1d203b;border-radius:10px;padding:10px;overflow-wrap:anywhere;white-space:pre-wrap;user-select:all;line-height:1.4;margin-top:12px}
+#modal-report .modal-box{max-height:88dvh;overflow:auto;text-align:left;padding:20px}
+#modal-report textarea{font:inherit}
+.cn-links[hidden],#s-express [hidden]{display:none!important}
+.cn-links{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.cn-links a{color:#ffcf32;text-decoration:underline;padding:10px 12px;font-weight:700}
+.style-total{font-size:.78rem;color:#bac2da;margin-top:5px}.style-card:disabled{opacity:.55}
+</style>
+<div id="s-express" class="scr" aria-label="Repte exprés">
+  <div class="ex-inner">
+    <div class="ex-top"><div class="ex-brand">Canço<span>Net</span></div><button class="ex-back" onclick="exitExpress()">Torna als modes</button></div>
+    <div class="ex-topline" id="ex-step"></div>
+    <div id="ex-steps" aria-hidden="true"></div>
+    <h1 id="ex-title" tabindex="-1"></h1>
+    <div id="ex-options"></div>
+    <div id="ex-hint" role="status" aria-live="polite"></div>
+    <button class="btn btn-gold" id="ex-next" onclick="nextExpress()" hidden>Següent</button>
+    <div id="ex-end" hidden>
+      <button class="btn btn-gold" onclick="playAfterExpress()">Juga amb música</button>
+      <button class="btn btn-ghost" onclick="shareExpress()">Comparteix el teu resultat</button>
+      <div id="ex-copy" hidden></div>
+      <button class="btn btn-ghost" onclick="startExpress(EX.group+1)">Tres preguntes més</button>
+      <div class="cn-links" hidden></div>
+    </div>
+    <p id="ex-info" class="ex-micro"></p>
+  </div>
 </div>
 
 <div id="s-modes" class="scr">
-  <div class="logo">Cançó<b>Net</b></div><div class="sub">Tria el teu mode de joc</div>
+  <div class="logo">Canço<b>Net</b></div><div class="sub">Tria el teu mode de joc</div>
   <div class="modes-grid">
     <button class="mode-card" onclick="selectLang('ca')"><div style="font-size:2.5rem">🎵</div><span class="mode-card-label">català</span><span class="mode-card-sub">Cançons catalanes</span></button>
     <button class="mode-card" onclick="selectLang('es')"><div style="font-size:2.5rem">🎸</div><span class="mode-card-label">español</span><span class="mode-card-sub">Canciones españolas</span></button>
     <button class="mode-card" onclick="selectLang('eu')"><div style="font-size:2.5rem">🌍</div><span class="mode-card-label">europe</span><span class="mode-card-sub">European songs</span></button>
     <button class="mode-card" onclick="selectLang('int')"><div style="font-size:2.5rem">🌐</div><span class="mode-card-label">international</span><span class="mode-card-sub">World hits</span></button>
   </div>
+  <button class="btn ex-invite" id="modes-express" onclick="startExpress()">Repte exprés · 3 preguntes sense registre</button>
+  <div class="cn-links" hidden></div>
 </div>
 
 <div id="s-welcome" class="scr">
-  <div class="logo">Cançó<b>Net</b></div><div class="sub" id="w-sub"></div>
+  <div class="logo">Canço<b>Net</b></div><div class="sub" id="w-sub"></div>
   <div class="card">
     <div class="field"><label id="w-lbl-name"></label><input id="inp-nick" type="text" maxlength="20"></div>
     <div class="field"><label id="w-lbl-zone"></label><div class="zone-grid" id="zone-grid"></div></div>
@@ -307,7 +364,7 @@ label{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:1px
 </div>
 
 <div id="s-menu" class="scr">
-  <div class="logo">Cançó<b>Net</b></div><div class="sub" id="m-sub"></div>
+  <div class="logo">Canço<b>Net</b></div><div class="sub" id="m-sub"></div>
   <div class="card center">
     <div id="sb-status" style="font-size:.72rem;margin-bottom:8px;color:var(--muted)">🔄 Verificant connexió...</div>
     <div id="m-rank-widget" style="width:100%;background:rgba(212,160,23,.08);border:.5px solid rgba(212,160,23,.25);border-radius:12px;padding:10px 14px;margin-bottom:10px;text-align:left"></div>
@@ -345,13 +402,7 @@ label{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:1px
     <button class="btn btn-ghost" onclick="showWip('realia')" style="opacity:.7">🤖 Real o IA?</button>
     <button class="btn btn-ghost" onclick="go('s-modes')" style="font-size:.78rem;padding:10px">← Canviar idioma</button>
     <button class="btn btn-ghost" onclick="signOut()" style="font-size:.78rem;padding:10px;opacity:.6">🚪 Tancar sessió</button>
-    <div style="margin-top:18px;padding:12px 0;border-top:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap">
-      <a href="https://instagram.com/canconet" target="_blank" rel="noopener" style="color:var(--muted);font-size:.78rem;text-decoration:none;display:flex;align-items:center;gap:4px">📷 Instagram</a>
-      <span style="color:rgba(255,255,255,.15)">·</span>
-      <a href="https://twitter.com/canconet" target="_blank" rel="noopener" style="color:var(--muted);font-size:.78rem;text-decoration:none;display:flex;align-items:center;gap:4px">🐦 X</a>
-      <span style="color:rgba(255,255,255,.15)">·</span>
-      <a href="https://tiktok.com/@canconet" target="_blank" rel="noopener" style="color:var(--muted);font-size:.78rem;text-decoration:none;display:flex;align-items:center;gap:4px">🎵 TikTok</a>
-    </div>
+    <div class="cn-links" hidden></div>
     <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;font-size:.7rem;color:rgba(255,255,255,.3)">
       <a href="#" onclick="go('s-privacy');return false" style="color:inherit;text-decoration:none">Privacitat</a>
       <span>·</span>
@@ -464,7 +515,7 @@ label{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:1px
 <div id="s-info" class="scr">
   <div style="font-size:1.7rem;font-weight:900;margin:8px 0 4px">ℹ️ CançoNet</div>
   <div class="card"><div class="card-ttl">Com jugar</div><div style="font-size:.85rem;color:var(--muted);line-height:2">🎵 Escolta · ✅ Respon · ❤️ 3 vides · ⏭️ Saltar · ⏱️ Compte enrere<br>📈 10 nivells creixents<br><br><strong style="color:var(--text)">Modes:</strong> ✏️ Escriu · 🎵 Tria títol · 🗓️ Any · 🎤 Autor<br>⭐ <strong style="color:var(--gold)">BONUS cada 3 nivells</strong><br>📅 Diari: 1/dia · 🎮 Lliure: sense límit</div></div>
-  <div class="card"><div class="card-ttl">Segueix-nos</div><div class="social-row"><a class="social-btn" href="https://instagram.com" target="_blank">📸 IG</a><a class="social-btn" href="https://tiktok.com" target="_blank">🎵 TikTok</a><a class="social-btn" href="https://twitter.com" target="_blank">🐦 X</a></div></div>
+  <div class="cn-links" hidden></div>
   <div class="w-full"><button class="btn btn-ghost mt" onclick="go('s-menu')">↩️ Enrere</button></div>
 </div>
 
@@ -598,7 +649,7 @@ async function sbI(table,row){try{const r=await fetch(`${SB_URL}/rest/v1/${table
 async function sbS(table,f='',o='score.desc',l=20){try{const r=await fetch(`${SB_URL}/rest/v1/${table}?${f}&order=${o}&limit=${Math.min(l,100)}`,{headers:SBH});if(!r.ok)return null;return await r.json()}catch(e){return null}}
 let _repSong=null;
 function openReport(idx){const song=(G.songList&&G.songList[idx])||G.song;if(!song)return;_repSong=song;document.getElementById('rep-song').textContent=`${song.t} — ${song.a}`;document.querySelectorAll('input[name=repmotiu]').forEach(r=>r.checked=false);document.getElementById('rep-text').value='';document.getElementById('modal-report').classList.remove('hide')}
-async function sendReport(){const m=document.querySelector('input[name=repmotiu]:checked');const txt=document.getElementById('rep-text').value.trim();if(!m&&!txt){toast('Tria un motiu o escriu què passa 🙏');return}const btn=document.getElementById('rep-send');btn.disabled=true;const row={song_id:_repSong?.id||null,dz_id:_repSong?.dzId||null,song_title:(_repSong?.t||'').slice(0,80),song_artist:(_repSong?.a||'').slice(0,80),lang:G.lang,motiu:m?m.value:'altre',detall:txt.slice(0,500)||null,nick:G.guest?null:(G.nick||null)};const ok=await sbI('song_reports',row);btn.disabled=false;document.getElementById('modal-report').classList.add('hide');toast(ok?'🚩 Gràcies! Ho revisarem aviat 🙌':'No s\'ha pogut enviar. Torna-ho a provar més tard.');if(ok)telTrackEvent&&telTrackEvent('song_report',{motiu:row.motiu,song:row.song_title})}
+async function sendReport(){const m=document.querySelector('input[name=repmotiu]:checked');const txt=document.getElementById('rep-text').value.trim();if(!m&&!txt){toast('Tria un motiu o escriu què passa 🙏');return}const btn=document.getElementById('rep-send');btn.disabled=true;const row={song_id:_repSong?.id||null,dz_id:_repSong?.dzId||null,song_title:(_repSong?.t||'').slice(0,80),song_artist:(_repSong?.a||'').slice(0,80),lang:G.lang,motiu:m?m.value:'altre',detall:txt.slice(0,500)||null,nick:G.guest?null:(G.nick||null)};const ok=await sbI('song_reports',row);btn.disabled=false;if(ok)document.getElementById('modal-report').classList.add('hide');toast(ok?'🚩 Gràcies! Ho revisarem aviat 🙌':'No s\'ha pogut enviar. Torna-ho a provar més tard.');if(ok)telTrackEvent&&telTrackEvent('song_report',{motiu:row.motiu,song:row.song_title})}
 
 const RL={_s:{},check(k,mx,ms){const n=Date.now();if(!this._s[k])this._s[k]=[];this._s[k]=this._s[k].filter(t=>n-t<ms);if(this._s[k].length>=mx)return false;this._s[k].push(n);return true}};
 const canScore=()=>RL.check('sc',3,10*60*1000);const canBustia=()=>RL.check('bu',5,60*60*1000);
@@ -659,7 +710,7 @@ async function loadUserProfile(user){
     if(r&&r.length){const p=r[0];G.nick=p.nick;G.zone=p.zona||'';G.lang=p.lang||'ca';G.gender=p.gender||'';G.age=p.age_range||'';
       // Actualitza localStorage com a cache local
       localStorage.setItem(`cn:profile:${user.email}`,JSON.stringify({nick:p.nick,zone:p.zona,lang:p.lang,ts:Date.now()}));
-      return p}
+      return {...p,zone:G.zone}}
   }catch(e){}
   // 2. Fallback: localStorage
   try{const s=localStorage.getItem(`cn:profile:${user.email}`);if(s){const p=JSON.parse(s);G.nick=p.nick||'';G.zone=p.zone||'';G.lang=p.lang||'ca';return p}}catch(e){}
@@ -724,9 +775,9 @@ function onAcceptConsent(){
   const email=localStorage.getItem('cn:user-email');
   if(email){
     loadUserProfile({email}).then(prof=>{
-      if(prof&&prof.nick&&prof.zona){
+      if(prof&&prof.nick&&(prof.zona||prof.zone)){
         saveProfileToSupabase(email);
-        renderMenu();go('s-menu');testSB();setTimeout(checkDailyBonus,500);
+        resumePendingChallenge();
       }else{
         // Usuari nou: va al formulari de perfil directament
         G.lang=localStorage.getItem('cn:last-lang')||'ca';
@@ -745,7 +796,7 @@ function onDeclineConsent(){
   Object.keys(localStorage).filter(k=>k.includes('auth-token')||k.includes('sb-')).forEach(k=>localStorage.removeItem(k));
   localStorage.removeItem('cn:user-email');
   toast('👋 Has tancat sessió');
-  go('s-zone');
+  go('s-modes');
 }
 
 async function onDeleteMyAccount(){
@@ -820,7 +871,7 @@ async function onVerifyOtp(){
     // onAcceptConsent continuarà amb loadUserProfile
     if(!hasValidConsent()){go('s-consent');return;}
     const p=await loadUserProfile({email});
-    if(p&&p.nick&&p.zona){
+    if(p&&p.nick&&(p.zona||p.zone)){
       G.lang=p.lang||'ca';
       toast(`👋 Benvingut, ${G.nick}!`);
       await resumePendingChallenge();
@@ -1672,8 +1723,45 @@ const SONGS_INT=[
 {id:1708,dzId:568996,t:"Couch Potato (Parody of \"Lose Yourself\" by Eminem)",a:"\"Weird Al\" Yankovic",g:"Hip hop rap",ai:"\"",st:"hiphop"},
 {id:1709,dzId:120625586,t:"Orange Nya-Nya Style (Psy Gangnam Style Parody)",a:"Annoying Orange",g:"Kpop",ai:"A",st:"kpop"}
 ];
-const SONGS_BY_LANG={ca:SONGS_CA,es:SONGS_ES,eu:SONGS_EU,int:SONGS_INT};
-const AUTOR_BY_LANG={ca:SONGS_AUTOR_CA,es:SONGS_ES.slice(0,5),eu:SONGS_EU.slice(0,5),int:SONGS_INT.slice(0,5)};
+// Les quatre llistes de dades segueixen sent les del full mestre.
+// La revisió aplica canvis a una còpia i comprova també el dzId.
+// Inici de la revisió generada
+const CN_REVISIO={"6":{"dz":98128702,"old":2011,"y":2008},"12":{"dz":3250714091,"old":2023,"y":2019},"13":{"dz":3250733821,"old":2020,"y":2013},"14":{"dz":11513142,"old":2013,"y":2008},"20":{"dz":3687560,"old":2003,"y":2008},"1002":{"dz":3234560331,"hold":true},"1003":{"dz":3250729491,"hold":true},"1004":{"dz":3234560241,"old":2016,"y":2021},"1005":{"dz":3250729481,"old":2024,"y":2019},"1008":{"dz":10114437,"old":2011,"y":1991},"1009":{"dz":1434767562,"old":2013,"y":1990},"1013":{"dz":3214654761,"old":2025,"y":1989},"1014":{"dz":10987405,"old":2008,"y":2004},"1015":{"dz":3214654781,"old":2025,"y":1991},"1016":{"dz":11533017,"old":2008,"y":1991},"1017":{"dz":10987404,"old":2008,"y":2004},"1018":{"dz":3214654791,"old":2025,"y":1994},"1019":{"dz":10866259,"old":2008,"y":1997},"1020":{"dz":3904017331,"old":1991,"y":2001,"hold":true},"1021":{"dz":2976297281,"old":null,"y":1998},"1024":{"dz":577787312,"old":null,"y":1991},"1025":{"dz":78944354,"old":2010,"y":1990},"1028":{"dz":99150450,"old":null,"y":2008},"1029":{"dz":10996130,"old":1995,"y":1998},"1030":{"dz":99150466,"old":null,"y":1989},"1031":{"dz":11137617,"old":2008,"y":1991},"1032":{"dz":99150448,"old":null,"y":1993},"1033":{"dz":3238541551,"old":2013,"y":2012},"1036":{"dz":3238314731,"old":1998,"y":1988},"1039":{"dz":898824782,"old":2010,"y":2009},"1043":{"dz":3082325541,"old":2024,"y":2009},"1057":{"dz":11521569,"old":2008,"y":2006},"1059":{"dz":11521568,"old":2008,"y":2006},"1062":{"dz":3250734201,"old":2012,"y":2014},"1064":{"dz":3250734311,"hold":true},"1065":{"dz":3250714131,"old":null,"y":2012},"1066":{"dz":3250734251,"hold":true},"1067":{"dz":3261212101,"old":null,"y":2017},"1079":{"dz":996364892,"old":null,"y":2020,"hold":true},"1080":{"dz":1000892472,"hold":true},"1092":{"dz":3281931571,"old":null,"y":2018},"1097":{"dz":3220192771,"old":2011,"y":1968},"1098":{"dz":5868061,"old":1979,"y":1980},"1099":{"dz":141830875,"old":2007,"y":1975},"1101":{"dz":681457,"old":2002,"y":1977},"1105":{"dz":2947986211,"old":null,"y":2005},"1112":{"dz":2925718311,"hold":true},"1122":{"dz":854450502,"old":null,"y":2010},"1146":{"dz":3263244441,"hold":true},"1147":{"dz":3261902361,"old":2024,"y":2023},"1148":{"dz":3262102691,"hold":true},"1151":{"dz":3263199041,"old":null,"y":2024},"1166":{"dz":3263434221,"old":null,"y":2024},"1179":{"dz":371584751,"hold":true},"1182":{"dz":2976411891,"hold":true},"1184":{"dz":2976411941,"hold":true},"1185":{"dz":629675432,"hold":true},"1186":{"dz":629675462,"hold":true},"1187":{"dz":61508100,"hold":true},"1188":{"dz":629675482,"hold":true},"1710":{"dz":3238314701,"old":null,"y":1988},"1711":{"dz":3238323351,"hold":true},"1712":{"dz":986616142,"hold":true},"1713":{"dz":494589332,"old":null,"y":2006},"1714":{"dz":134570807,"old":null,"y":2001},"1715":{"dz":96001806,"old":null,"y":2015,"hold":true},"1716":{"dz":1637330652,"hold":true},"1717":{"dz":1947713277,"old":null,"y":2021},"1718":{"dz":2564129722,"old":null,"y":2023},"1719":{"dz":2804595042,"old":null,"y":2024},"1720":{"dz":3250706351,"old":null,"y":2020,"hold":true},"1721":{"dz":3250714951,"hold":true},"1722":{"dz":3238311291,"hold":true},"1723":{"dz":3261491221,"old":null,"y":2023},"1724":{"dz":3261710941,"old":null,"y":2023},"1725":{"dz":3262006051,"old":null,"y":2023,"hold":true},"1726":{"dz":3263199011,"old":null,"y":2023},"1727":{"dz":3266472981,"old":null,"y":2020}};
+// Fi de la revisió generada
+function cnSong(row){
+  const fix=CN_REVISIO[row.id], s={...row};
+  if(fix&&fix.dz===row.dzId&&fix.y&&(!row.y||fix.old===row.y)){
+    s.y=fix.y;
+    const d=Math.floor(s.y/10)*10;
+    s.dec='anys '+(d<2000?d-1900:d);
+  }
+  const g=s.g.toLowerCase();
+  if(/rumba/.test(g))s.st='rumba';
+  else if(/hip hop|rap reggae/.test(g))s.st='rap';
+  else if(/urban/.test(g)||s.id===2)s.st='urba';
+  else if(/indie pop/.test(g))s.st='indie';
+  else if(/cançó d'autor|canco autor/.test(g))s.st='cantautors';
+  else if(/reggae/.test(g)||[10,20].includes(s.id))s.st='reggae';
+  else if(/mestissatge|^festa/.test(g)||[17,19].includes(s.id))s.st='festa';
+  else if(/rock/.test(g))s.st='rock';
+  else if(/folk/.test(g))s.st='folk';
+  else if(!s.st)s.st='pop';
+  return s;
+}
+function cnCurated(lang){
+  const seen=new Set(),counts=new Map();
+  return (SONGS_BY_LANG[lang]||[]).filter(s=>{
+    const fix=CN_REVISIO[s.id];
+    if(!s.dzId||!s.t||!s.a||(fix&&fix.dz===s.dzId&&fix.hold))return false;
+    const key=s.a.trim().toLowerCase(), signature=key+'|'+s.t.trim().toLowerCase();
+    const count=counts.get(key)||0;
+    if(count>=10||seen.has(signature))return false;
+    counts.set(key,count+1);seen.add(signature);return true;
+  });
+}
+
+const SONGS_BY_LANG={ca:SONGS_CA.map(cnSong),es:SONGS_ES,eu:SONGS_EU,int:SONGS_INT};
+const AUTOR_BY_LANG={ca:SONGS_AUTOR_CA.map(s=>{const current=SONGS_BY_LANG.ca.find(row=>row.dzId===s.dzId);return current?{...current,id:s.id}:s}),es:SONGS_ES.slice(0,5),eu:SONGS_EU.slice(0,5),int:SONGS_INT.slice(0,5)};
 const ALL_SONGS=[...SONGS_CA,...SONGS_AUTOR_CA,...SONGS_ES,...SONGS_EU,...SONGS_INT];
 
 const LEVELS=[{tl:55,dur:8,seg:"full",hk:'hT'},{tl:45,dur:6,seg:"chorus",hk:'hL'},{tl:40,dur:7,seg:"intro",hk:'hY'},{tl:35,dur:6,seg:"end",hk:'hG'},{tl:30,dur:6,seg:"mid",hk:'hA'},{tl:28,dur:4,seg:"chorus",hk:'hW'},{tl:24,dur:5,seg:"full",hk:'hD'},{tl:22,dur:5,seg:"mid",hk:null},{tl:20,dur:4,seg:"end",hk:null},{tl:18,dur:3,seg:"chorus",hk:null}];
@@ -1928,7 +2016,7 @@ function countUp(el,target,dur){if(_rm()){el.textContent=target.toLocaleString()
 let _notaT=null;
 function notaShow(msg,emoji){const m=document.getElementById('nota-mascota');if(!m)return;m.querySelector('.nota-body').textContent=emoji||'🎵';document.getElementById('nota-msg').textContent=msg;m.classList.remove('show');void m.offsetWidth;m.classList.add('show');clearTimeout(_notaT);_notaT=setTimeout(()=>m.classList.remove('show'),2600)}
 function vib(p){try{navigator.vibrate&&!_rm()&&navigator.vibrate(p)}catch(e){}}
-function _goRaw(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0);if(id!=='s-splash')soundNav();if(id==='s-rankings'){loadRankings();telTrackEvent('view_rankings',{lang:G.lang});}if(id==='s-bustia'){loadBustia();telTrackEvent('open_bustia',{lang:G.lang});}if(id==='s-copa'){loadCopa();}if(id==='s-challenge-accept'){notaShow('Tens un repte!','🥊');}}
+function _goRaw(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0);if(id!=='s-splash'&&id!=='s-express')soundNav();if(id==='s-rankings'){loadRankings();telTrackEvent('view_rankings',{lang:G.lang});}if(id==='s-bustia'){loadBustia();telTrackEvent('open_bustia',{lang:G.lang});}if(id==='s-copa'){loadCopa();}if(id==='s-challenge-accept'){notaShow('Tens un repte!','🥊');}}
 
 function pickZone(btn){document.querySelectorAll('#zone-grid .zone-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');selZone=btn.dataset.z}
 function pickGender(btn){document.querySelectorAll('[data-g]').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');selGender=btn.dataset.g}
@@ -2031,7 +2119,119 @@ function addTotalScore(pts){try{localStorage.setItem('cn:total_score',String(get
 function getRank(lang){const r=RANKS[lang]||RANKS.ca,p=getTotalScore();let rk=r[0];for(const x of r)if(p>=x.min)rk=x;return rk}
 function getRankProgress(lang){const r=RANKS[lang]||RANKS.ca,p=getTotalScore();let i=0;for(let j=0;j<r.length;j++)if(p>=r[j].min)i=j;const cur=r[i],nxt=r[i+1];if(!nxt)return{rank:cur,pct:100,pts:p,next:null,needed:0};return{rank:cur,pct:Math.round(((p-cur.min)/(nxt.min-cur.min))*100),pts:p,next:nxt,needed:nxt.min-p}}
 function renderRankWidget(){const prog=getRankProgress(G.lang),el=document.getElementById('m-rank-widget');if(!el)return;const nxt=prog.next?`<span style="font-size:.7rem;color:var(--muted)">${prog.needed.toLocaleString()} pts → ${prog.next.short}</span>`:`<span style="font-size:.7rem;color:var(--gold)">Rang màxim!</span>`;el.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px"><span style="font-size:.95rem;font-weight:700;color:var(--gold)">${prog.rank.name}</span><span style="font-size:.75rem;color:var(--muted)">${prog.pts.toLocaleString()} pts</span></div><div style="background:rgba(255,255,255,.1);border-radius:99px;height:6px;overflow:hidden;margin-bottom:3px"><div style="height:100%;width:${prog.pct}%;background:linear-gradient(90deg,var(--gold),#f59e0b);border-radius:99px;transition:width .5s"></div></div>${nxt}`}
+// Només emplenar amb els noms verificats pel titular, sense arrova.
+const CN_PERFILS={instagram:'',tiktok:''};
+function renderXarxes(){
+  const hosts={instagram:'https://www.instagram.com/',tiktok:'https://www.tiktok.com/@'};
+  document.querySelectorAll('.cn-links').forEach(row=>{
+    row.replaceChildren();
+    for(const [key,name] of Object.entries(CN_PERFILS)){
+      if(!Object.hasOwn(hosts,key)||!/^[a-zA-Z0-9_][a-zA-Z0-9._]{0,29}$/.test(name))continue;
+      const link=document.createElement('a');
+      link.textContent=key==='instagram'?'Instagram':'TikTok';
+      link.href=hosts[key]+name;
+      link.rel='noopener noreferrer';
+      link.target='_blank';
+      row.append(link);
+    }
+    row.hidden=!row.childElementCount;
+  });
+}
+// Només a la memòria de la pàgina. No es desa la URL ni cap dada del repte exprés.
+const cnParams=new URLSearchParams(location.search);
+const cnSource=['instagram','tiktok','compartit'].includes(cnParams.get('utm_source'))?cnParams.get('utm_source'):'';
+let cnViaExpress=false;
+// Inici del banc generat
+const CN_REPTES=[{"linies":["Qui canta","«Tarragona","m’esborrona»?"],"opcions":["Buhos","Els Pets","Lax’n’Busto"],"bona":1,"pista":"Obre el disc «Calla i balla»."},{"linies":["De quina ciutat","són els","Figa Flawas?"],"opcions":["Valls","Reus","Tortosa"],"bona":0,"pista":"Són el duet de «La Marina sta morena»."},{"linies":["Quin ball sona","a «Coti x coti»","amb el reggaeton?"],"opcions":["La jota","El tango","La sardana"],"bona":2,"pista":"The Tyets van ajuntar aquests dos ritmes."},{"linies":["Quin any va sortir","el disc «Llença’t»","de Lax’n’Busto?"],"opcions":["1995","2000","2005"],"bona":1,"pista":"El grup del Vendrell el va publicar el 20 d’abril."},{"linies":["Quina cançó obre","«Plou i fa sol»","de Sopa de Cabra?"],"opcions":["Camins","L’Empordà","El far del sud"],"bona":0,"pista":"És la primera pista del disc del 2001."},{"linies":["Qui va publicar","el disc «La flama»","el 2004?"],"opcions":["La Fúmiga","ZOO","Obrint Pas"],"bona":2,"pista":"El primer tema també es diu «La flama»."},{"linies":["Quin grup de","Calafell canta","«Volcans»?"],"opcions":["Buhos","Txarango","Doctor Prats"],"bona":0,"pista":"«Volcans» és al disc «La gran vida»."},{"linies":["De qui és","«Una lluna","a l’aigua»?"],"opcions":["Els Catarres","Txarango","Oques Grasses"],"bona":1,"pista":"Va ser un avançament del seu tercer disc."},{"linies":["A quin disc de Sau","hi ha la cançó","«Boig per tu»?"],"opcions":["Per la porta de servei","No puc deixar de fumar","Quina nit"],"bona":2,"pista":"És la vuitena pista d’aquest disc de Sau."},{"linies":["Qui canta","«Pa amb oli","i sal»?"],"opcions":["Manel","Blaumut","Ginestà"],"bona":1,"pista":"La cançó forma part del disc «El turista»."},{"linies":["Qui obre el disc","«Venim de lluny»","amb «Caminem lluny»?"],"opcions":["Doctor Prats","Oques Grasses","La Fúmiga"],"bona":0,"pista":"És el tercer disc de la banda de Terrassa."},{"linies":["Qui va publicar","el disc «Alegria»","el 2002?"],"opcions":["Manel","Els Pets","Antònia Font"],"bona":2,"pista":"El disc comença amb «Final»."}];
+// Fi del banc generat
+const EX={group:0,round:[],results:[],locked:false};
+const exEl=id=>document.getElementById('ex-'+id);
+function expressDay(){
+  return Math.floor((Date.now()-Date.UTC(2026,11,28))/86400000);
+}
+function startExpress(group=expressDay()){
+  const groups=Math.floor(CN_REPTES.length/3);
+  EX.group=((group%groups)+groups)%groups;
+  EX.round=CN_REPTES.slice(EX.group*3,EX.group*3+3);
+  EX.results=[];
+  splashDone=true;
+  _goRaw('s-express');
+  renderExpress();
+}
+function renderExpress(){
+  const i=EX.results.length, q=EX.round[i], done=i===3;
+  EX.locked=done;
+  exEl('step').textContent=done?'Repte exprés · Resultat':'Repte exprés  ·  '+(i+1)+' de 3';
+  exEl('title').textContent=done?EX.results.filter(Boolean).length+' de 3 encerts':q.linies.join(' ');
+  exEl('steps').replaceChildren(...EX.round.map((_,j)=>{
+    const bar=document.createElement('i');
+    bar.className=j===i?'current':j<i?EX.results[j]?'hit':'miss':'';
+    return bar
+  }));
+  exEl('options').replaceChildren();
+  exEl('hint').textContent=done?(EX.results.every(Boolean)?'Ple! Ara prova de reconèixer les cançons d’oïda.':'Quantes en reconeixeries escoltant-les?'):'';
+  exEl('info').textContent=done?'Per jugar amb música et caldrà iniciar sessió. El repte exprés no suma punts al rànquing.':'Tria una resposta. Sense registre ni àudio.';
+  exEl('next').hidden=true;
+  exEl('end').hidden=!done;
+  exEl('copy').hidden=true;
+  if(!done) q.opcions.forEach((value,k)=>{
+    const b=document.createElement('button'), letter=document.createElement('span');
+    b.className='ex-opt';letter.textContent='ABC'[k];
+    b.append(letter,document.createTextNode(value));
+    b.onclick=()=>answerExpress(q,k);
+    exEl('options').append(b);
+  });
+  exEl('title').focus({preventScroll:true});
+}
+function answerExpress(q,k){
+  if(EX.locked||EX.round[EX.results.length]!==q)return;
+  EX.locked=true;
+  const good=q.bona===k;
+  EX.results.push(good);
+  [...exEl('options').children].forEach((el,j)=>{
+    el.disabled=true;
+    if(j===q.bona)el.classList.add('correct');
+    else if(k===j)el.classList.add('wrong');
+  });
+  exEl('hint').textContent=(good?'L’has encertada! ':'La resposta és «'+q.opcions[q.bona]+'». ')+q.pista;
+  exEl('info').textContent='';
+  exEl('steps').children[EX.results.length-1].className=good?'hit':'miss';
+  exEl('next').textContent=EX.results.length<3?'Següent pregunta':'Veure el resultat';
+  exEl('next').hidden=false;
+  exEl('next').focus({preventScroll:true});
+}
+function nextExpress(){if(EX.locked&&!exEl('next').hidden)renderExpress()}
+function cleanExpressUrl(){
+  const u=new URL(location.href);
+  for(const key of ['repte','serie','utm_source','utm_campaign','utm_medium'])u.searchParams.delete(key);
+  history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+}
+function exitExpress(){cleanExpressUrl();go('s-modes')}
+function playAfterExpress(){
+  cleanExpressUrl();
+  cnViaExpress=true;
+  selectLang('ca');
+}
+async function shareExpress(){
+  const score=EX.results.filter(Boolean).length;
+  const text='He fet '+score+'/3 al repte exprés de CançoNet. Tu quantes n’encertes?';
+  const url='https://canconet.net/?repte=express&serie='+(EX.group+1)+'&utm_source=compartit';
+  if(navigator.share){
+    try{await navigator.share({title:'CançoNet',text,url});return}
+    catch(e){if(e.name==='AbortError')return}
+  }
+  try{await navigator.clipboard.writeText(text+' '+url);toast('Enllaç copiat')}
+  catch(e){exEl('copy').textContent=text+' '+url;exEl('copy').hidden=false}
+}
+
 const STYLES={ca:[{id:'all',emoji:'🎵',label:{ca:'Tots els estils',es:'Todos',eu:'All',int:'All'}},{id:'rock',emoji:'🎸',label:{ca:'Rock català',es:'Rock catalán',eu:'Catalan Rock',int:'Catalan Rock'}},{id:'pop',emoji:'🎤',label:{ca:'Pop català',es:'Pop catalán',eu:'Catalan Pop',int:'Catalan Pop'}},{id:'folk',emoji:'🌿',label:{ca:'Folk',es:'Folk',eu:'Folk',int:'Folk'}},{id:'festa',emoji:'💃',label:{ca:'Festa / Rumba',es:'Fiesta / Rumba',eu:'Festa / Rumba',int:'Festa / Rumba'}}],es:[{id:'all',emoji:'🎵',label:{ca:'Tots',es:'Todos',eu:'All',int:'All'}},{id:'pop',emoji:'🎤',label:{ca:'Pop',es:'Pop español',eu:'Spanish Pop',int:'Spanish Pop'}},{id:'balada',emoji:'❤️',label:{ca:'Balada',es:'Balada',eu:'Ballad',int:'Ballad'}},{id:'flamenco',emoji:'💃',label:{ca:'Flamenco',es:'Flamenco',eu:'Flamenco',int:'Flamenco'}}],eu:[{id:'all',emoji:'🎵',label:{ca:'Tots',es:'Todos',eu:'All',int:'All'}},{id:'pop',emoji:'🎤',label:{ca:'Pop',es:'Pop',eu:'Pop',int:'Pop'}},{id:'rock',emoji:'🎸',label:{ca:'Rock',es:'Rock',eu:'Rock',int:'Rock'}},{id:'dance',emoji:'🔊',label:{ca:'Dance',es:'Dance',eu:'Dance / Eurodance',int:'Dance / Eurodance'}}],int:[{id:'all',emoji:'🎵',label:{ca:'Tots',es:'Todos',eu:'All',int:'All'}},{id:'pop',emoji:'🎤',label:{ca:'Pop',es:'Pop',eu:'Pop',int:'Pop'}},{id:'rock',emoji:'🎸',label:{ca:'Rock',es:'Rock',eu:'Rock',int:'Rock'}},{id:'hiphop',emoji:'🎤',label:{ca:'Hip-hop',es:'Hip-hop',eu:'Hip-hop',int:'Hip-hop'}},{id:'funk',emoji:'🎷',label:{ca:'Funk / Soul',es:'Funk / Soul',eu:'Funk / Soul',int:'Funk / Soul'}},{id:'kpop',emoji:'🌸',label:{ca:'K-pop',es:'K-pop',eu:'K-pop',int:'K-pop'}}]};
+
+// Els estils es mostren amb el nombre real de peces disponibles.
+STYLES.ca.find(s=>s.id==='festa').label.ca='Festa i mestissatge';
+STYLES.ca.push(...[
+  ['rumba','💃','Rumba i fusió'],['urba','🎧','Urbana'],['rap','🎙️','Rap i hip-hop'],
+  ['reggae','🎺','Reggae i ska'],['indie','🎹','Pop independent'],['cantautors','📝','Cançó d’autor']
+].map(([id,emoji,ca])=>({id,emoji,label:{ca}})));
 
 function seededShuffle(arr,seed){const r=[...arr];let s=seed>>>0;for(let i=r.length-1;i>0;i--){s=(s*1664525+1013904223)>>>0;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r}
 
@@ -2063,9 +2263,40 @@ function isSongCooling(songId){
 }
 // ─── FI SONG STATS ─────────────────────────────────────────────────────
 
-function onDaily(){const today=new Date().toISOString().slice(0,10);if(localStorage.getItem(`cn:daily:${G.lang}:${today}`)==='1'){toast(T[G.lang].dailyPlayed);return}const ds=getDailyStyle(G.lang);const pool=(SONGS_BY_LANG[G.lang]||[]).filter(s=>s.dzId&&s.dzId!==0&&!isSongCooling(s.id));const fl=pool.filter(s=>s.st===ds.id);telTrackEvent('start_game',{mode:'daily',lang:G.lang,style:ds.id});telTrackEvent('start_game',{mode:'daily',lang:G.lang,style:ds.id});G.mode='daily';G.style=ds.id;initGame(seededShuffle(fl.length>=5?fl:pool,today.split('').reduce((a,c)=>a+c.charCodeAt(0),0)),'daily')}
-function getDailyStyle(lang){const s=(STYLES[lang]||STYLES.ca).filter(x=>x.id!=='all');const t=new Date().toISOString().slice(0,10);return s[t.split('').reduce((a,c)=>a+c.charCodeAt(0),0)%s.length]}
-function onFree(){const lang=G.lang,styles=(STYLES[lang]||STYLES.ca),t=T[lang];const grid=document.getElementById('sty-grid');document.getElementById('sty-sub').textContent=t.freeBtn||'Tria un estil';document.getElementById('sty-back-lbl').textContent=t.mainMenu||'Enrere';grid.innerHTML=styles.map(s=>`<button class="style-card" onclick="onStartWithStyle('${s.id}')"><div class="style-emoji">${s.emoji}</div><div class="style-label">${esc(s.label[lang]||s.label.ca)}</div></button>`).join('');go('s-style');}
+function cnDailySeed(iso){
+  return Number(iso.replace(/-/g,''));
+}
+function onDaily(){
+  const today=new Date().toISOString().slice(0,10);
+  if(localStorage.getItem('cn:daily:'+G.lang+':'+today)==='1'){toast(T[G.lang].dailyPlayed);return}
+  const ds=getDailyStyle(G.lang);
+  const pool=cnStylePool(G.lang,ds.id);
+  if(pool.length<10){toast('Encara no hi ha prou cançons per a aquest repte.');return}
+  G.mode='daily';G.style=ds.id;
+  telTrackEvent('start_game',{mode:G.mode,lang:G.lang,style:G.style});
+  initGame(seededShuffle(pool,cnDailySeed(today)),'daily');
+}
+function cnStylePool(lang,styleId){
+  return cnCurated(lang).filter(s=>styleId==='all'||s.st===styleId);
+}
+function getDailyStyle(lang){
+  const all=STYLES[lang]||STYLES.ca;
+  const ready=all.filter(o=>o.id!=='all'&&cnStylePool(lang,o.id).length>=10);
+  return ready[Math.floor(Date.now()/86400000)%ready.length]||all[0]
+}
+function onFree(){
+  const lang=G.lang,styles=(STYLES[lang]||STYLES.ca);
+  const grid=document.getElementById('sty-grid');
+  document.getElementById('sty-sub').textContent=({ca:'Tria un estil per jugar',es:'Elige un estilo',eu:'Choose a style',int:'Choose a style'})[lang];
+  document.getElementById('sty-back-lbl').textContent=({ca:'Menú principal',es:'Menú principal',eu:'Main menu',int:'Main menu'})[lang];
+  grid.innerHTML=styles.map(s=>{
+    const total=cnStylePool(lang,s.id).length;
+    const label={ca:'cançons',es:'canciones',eu:'songs',int:'songs'}[lang];
+    return '<button class="style-card" data-style="'+s.id+'" '+(total<10?'disabled':'')+'><div class="style-emoji">'+s.emoji+'</div><div class="style-label">'+esc(s.label[lang]||s.label.ca)+'</div><div class="style-total">'+total+' '+label+(total<10?' · mín. 10':'')+'</div></button>';
+  }).join('');
+  grid.querySelectorAll('button').forEach(b=>b.onclick=()=>onStartWithStyle(b.dataset.style));
+  go('s-style');
+}
 function onStartWithStyle(styleId){
   // Mostrar hint botiga si han passat 7 dies des de l'última vegada
   const lastShown=parseInt(localStorage.getItem('cn:shop_hint_ts')||'0');
@@ -2080,7 +2311,13 @@ function onStartWithStyle(styleId){
 
 let pendingStyleId=null;
 
-function doStartWithStyle(styleId){const pool=(SONGS_BY_LANG[G.lang]||[]).filter(s=>s.dzId&&s.dzId!==0);const f=styleId==='all'?pool:pool.filter(s=>s.st===styleId);telTrackEvent('start_game',{mode:'free',lang:G.lang,style:styleId});G.mode='free';G.style=styleId==='all'?null:styleId;initGame(seededShuffle(f.length>=5?f:pool,Math.floor(Math.random()*999999)),'free');}
+function doStartWithStyle(styleId){
+  const list=cnStylePool(G.lang,styleId);
+  if(list.length<10){toast('Aquest estil encara no té deu cançons disponibles.');return}
+  G.mode='free';G.style=styleId==='all'?null:styleId;
+  telTrackEvent('start_game',{mode:'free',lang:G.lang,style:styleId});
+  initGame(seededShuffle(list,Math.floor(Math.random()*999999)),'free');
+}
 
 function showPregameShopHint(){
   const shown=parseInt(localStorage.getItem('cn:pregame_shown')||'0');
@@ -2163,11 +2400,11 @@ function getAnswerMode(lvl,song){
   if(mode==='guess-year'&&!song?.y)mode='choose-title';
   return{mode,isBonus:lvl%3===0};
 }
-function getWrongTitles(c,pool){return seededShuffle(pool.filter(s=>norm(s.t)!==norm(c.t)),Math.floor(Math.random()*9999)).slice(0,2).map(s=>s.t)}
+function getWrongTitles(c,pool){return [...new Set(seededShuffle(pool.filter(s=>norm(s.t)!==norm(c.t)),Math.floor(Math.random()*9999)).map(s=>s.t))].slice(0,2)}
 // El sostre es calcula sol: amb un limit fix, les cancons de l'any en curs
 // nomes admetien anys erronis per sota i la correcta era sempre la mes alta.
 function getWrongYears(y,lvl){const d=lvl>=7?3:lvl>=4?6:12;const yMax=new Date().getFullYear()+1;const o=new Set([y]);let tries=0;while(o.size<3&&tries<50){tries++;const off=Math.floor(Math.random()*d+1)*(Math.random()<.5?1:-1);const yr=y+off;if(yr>1960&&yr<=yMax)o.add(yr)}return[...o].sort(()=>Math.random()-.5)}
-function getWrongAuthors(a,pool){const ca=a.split(/[&/,]|feat\./i).map(x=>x.trim().toLowerCase());return seededShuffle(pool.filter(s=>!s.a.split(/[&/,]|feat\./i).map(x=>x.trim().toLowerCase()).some(x=>ca.includes(x))),Math.floor(Math.random()*9999)).slice(0,2).map(s=>s.a)}
+function getWrongAuthors(a,pool){const ca=a.split(/[&/,]|feat\./i).map(x=>x.trim().toLowerCase());return [...new Set(seededShuffle(pool.filter(s=>!s.a.split(/[&/,]|feat\./i).map(x=>x.trim().toLowerCase()).some(x=>ca.includes(x))),Math.floor(Math.random()*9999)).map(s=>s.a))].slice(0,2)}
 
 function setupAnswerMode(lvl,song,pool){
   const{mode,isBonus}=getAnswerMode(lvl,song);G.answerMode=mode;G.answerIsBonus=isBonus;
@@ -2225,7 +2462,7 @@ function onExit(){
     <button class="btn btn-ghost" id="exit-no">${m.no}</button>
   </div>`;
   document.body.appendChild(overlay);
-  document.getElementById('exit-yes').addEventListener('click',()=>{overlay.remove();stopAll();go('s-menu')});
+  document.getElementById('exit-yes').addEventListener('click',()=>{overlay.remove();if(G.active){telSaveSession(false);telTrackEvent('abandon',{level:G.lvl,mode:G.mode})}G.active=false;stopAll();go('s-menu');renderMenu()});
   document.getElementById('exit-no').addEventListener('click',()=>{overlay.remove()});
   overlay.addEventListener('click',(e)=>{if(e.target===overlay)overlay.remove()});
 }
@@ -2257,11 +2494,13 @@ function telTrackRound(levelIdx, songId, result, timeSpent){
 
 async function telSaveSession(completed){
   if(!_sessionId) return;
+  const sessionId=_sessionId,roundData=_roundData.slice();
+  _sessionId=null;
   try{
     const duration = Math.round((Date.now() - _sessionStart) / 1000);
     const ok = G.results.filter(r=>r==='ok').length;
     const row = {
-      session_id:     _sessionId,
+      session_id:     sessionId,
       nick:           G.nick ? G.nick.substring(0,20) : 'Anònim',
       lang:           G.lang,
       zona:           G.zone || '',
@@ -2278,12 +2517,12 @@ async function telSaveSession(completed){
     await sbI('game_sessions', row);
 
     // Desar rondes individuals
-    if(_roundData.length > 0){
-      const rounds = _roundData.map(r => ({
-        session_id: _sessionId,
-        nick:       G.nick ? G.nick.substring(0,20) : 'Anònim',
-        lang:       G.lang,
-        mode:       G.mode,
+    if(roundData.length > 0){
+      const rounds = roundData.map(r => ({
+        session_id: sessionId,
+        nick:       row.nick,
+        lang:       row.lang,
+        mode:       row.mode,
         level:      r.level,
         song_id:    r.song_id,
         result:     r.result,
@@ -2294,11 +2533,13 @@ async function telSaveSession(completed){
       }
     }
   }catch(e){ /* silenciós */ }
-  _sessionId = null;
 }
 
 async function telTrackEvent(type, extra={}){
   try{
+    if(type==='start_game'&&hasValidConsent()&&(cnSource||cnViaExpress)){
+      extra={...extra,origen:cnSource||'joc',via_repte:cnViaExpress};
+    }
     await sbI('user_events', {
       nick:      G.nick ? G.nick.substring(0,20) : 'Anònim',
       lang:      G.lang,
@@ -2533,7 +2774,7 @@ async function onBustiaEnviar(){if(!canBustia()){toast('⚠️ Espera una estona
 async function loadBustia(){const el=document.getElementById('bust-list');const rows=await sbS('bustia','','created_at.desc',8);if(!rows||!rows.length){el.innerHTML='Cap suggeriment encara.';return}const ic={canco:'🎵',artista:'🎸',error:'🐛',idea:'💡',altre:'✏️'};el.innerHTML=rows.map(e=>`<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="color:var(--gold);font-size:.72rem">${ic[e.tipus]||'✏️'} ${esc(e.tipus||'')} · ${esc(e.data||'')} · ${esc(e.usuari||'')}</span><br><span>${esc((e.missatge||'').slice(0,100))}</span></div>`).join('')}
 
 // REPTES ASÍNCRONS
-function onChallengeStart(){if(!G.nick){toast('⚠️ Necessites nom');return}telTrackEvent('start_game',{mode:'challenge',lang:G.lang});telTrackEvent('start_game',{mode:'challenge',lang:G.lang});const seed=Date.now()%999999;currentChallenge={seed,isCreator:true,challengeId:null};G.mode='challenge';initGame(seededShuffle(SONGS_BY_LANG[G.lang],seed),'challenge')}
+function onChallengeStart(){if(!G.nick){toast('⚠️ Necessites nom');return}G.mode='challenge';G.style=null;G.challengeMods=null;telTrackEvent('start_game',{mode:'challenge',lang:G.lang});const seed=Date.now()%999999;currentChallenge={seed,isCreator:true,challengeId:null};G.mode='challenge';initGame(seededShuffle(SONGS_BY_LANG[G.lang],seed),'challenge')}
 async function saveChallengeCreator(){if(!currentChallenge?.isCreator)return;try{const r=await fetch(`${SB_URL}/rest/v1/challenges`,{method:'POST',headers:{...SBH,'Prefer':'return=representation'},body:JSON.stringify({creator_nick:G.nick,creator_zone:G.zone,creator_score:G.score,creator_results:JSON.stringify(G.results),song_seed:currentChallenge.seed,lang:G.lang,status:'pending'})});if(!r.ok){toast('⚠️ Error');return}const data=await r.json();const ch=Array.isArray(data)?data[0]:data;currentChallenge.challengeId=ch.id;const link=`${window.location.origin}${window.location.pathname}?challenge=${ch.id}`;document.getElementById('ch-creator-score').textContent=G.score.toLocaleString();document.getElementById('ch-link').textContent=link;currentChallenge.link=link;currentChallenge.appliedMods=[];renderChallengeMods();go('s-challenge-mods')}catch(e){toast('⚠️ Error de connexió')}}
 
 // ═══ MODIFICADORS DE REPTE ═══
@@ -2913,12 +3154,20 @@ function toast(msg,dur){const el=document.getElementById('toast');el.textContent
 // INIT — comprova auth ABANS del splash
 // ═══════════════════════════════════════
 async function appInit(){
+  if(cnParams.get('reset')==='1')return;
+  renderXarxes();
+  // Els enllaços d’accés, les sales i els reptes entre amics tenen prioritat.
+  if(cnParams.get('repte')==='express'&&!cnParams.has('challenge')&&!cnParams.has('sala')&&!location.hash.includes('access_token')){
+    const serie=Number(cnParams.get('serie'));
+    startExpress(Number.isInteger(serie)&&serie>=1&&serie<=CN_REPTES.length/3?serie-1:expressDay());
+    return;
+  }
   // 1. Si hi ha challenge a la URL, guardem l'ID i comprovem sessió primer
   const _params=new URLSearchParams(window.location.search);
   const _chId=_params.get('challenge');
   if(_chId){
     sessionStorage.setItem('cn:pending_challenge',_chId);
-    window.history.replaceState(null,'',window.location.pathname);
+    window.history.replaceState(null,'',window.location.pathname+window.location.hash);
   }
 
   // 2. Magic link (token a la URL)
@@ -2927,7 +3176,7 @@ async function appInit(){
     const email=localStorage.getItem('cn:user-email');
     if(email){
       const p=await loadUserProfile({email});
-      if(p&&p.nick&&p.zone){
+      if(p&&p.nick&&(p.zone||p.zona)){
         G.lang=p.lang||'ca';
         await resumePendingChallenge();
         return;
@@ -2943,7 +3192,7 @@ async function appInit(){
   if(email){
     if(!hasValidConsent()){go('s-consent');return;}
     const p=await loadUserProfile({email});
-    if(p&&p.nick&&p.zone){
+    if(p&&p.nick&&(p.zone||p.zona)){
       G.lang=p.lang||'ca';
       await resumePendingChallenge();
       return;
@@ -2974,6 +3223,7 @@ async function resumePendingChallenge(){
 window.addEventListener('load',()=>setTimeout(appInit,100));
 document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('modal-wip').addEventListener('click',function(e){if(e.target===this)closeWip()});
+  if(cnParams.get('reset')==='1')return;
   initDebugMode();
   // Manté viva la sessió: sense això el token caduca a l'hora i les peticions
   // tornarien a sortir com a anònimes.
@@ -2988,10 +3238,12 @@ document.addEventListener('DOMContentLoaded',()=>{
 // ═══════════════════════════════════════
 const SCREEN_PARENT = {
   // Pantalles d'entrada — sortir de l'app (amb confirmació)
-  's-zone':             null,
-  's-login':            's-zone',
-  's-welcome':          's-zone',
-  's-consent':          's-zone',   // no pot tornar enrere sense acceptar
+  's-modes':             null,
+  's-express':          's-modes',
+  's-info':             's-menu',
+  's-login':            's-modes',
+  's-welcome':          's-modes',
+  's-consent':          's-modes',   // no pot tornar enrere sense acceptar
 
   // Menú principal — sortir de l'app (amb confirmació)
   's-menu':             null,
@@ -3030,6 +3282,11 @@ window.addEventListener('popstate', function(e){
   if(!cur) return;
   const curId = cur.id;
   const parent = SCREEN_PARENT[curId];
+  const report=document.getElementById('modal-report');
+  if(report&&!report.classList.contains('hide')){report.classList.add('hide');pushBackState();return}
+  if(curId==='s-express'){exitExpress();pushBackState();return}
+  if(curId==='s-splash'){skipSplash();pushBackState();return}
+  if((curId==='s-privacy'||curId==='s-terms')&&sessionStorage.getItem('cn:consent_pending')==='1'){go('s-consent');pushBackState();return}
 
   // Partida activa → confirmació d'abandonar
   if(curId === 's-game'){
@@ -3037,7 +3294,7 @@ window.addEventListener('popstate', function(e){
       if(confirm('Vols abandonar la partida?')){
         telSaveSession(false);telTrackEvent('abandon',{level:G.lvl,mode:G.mode});
         audioStop(true);
-        clearInterval(G.timerInt);
+        clearInterval(G.timerID);G.active=false;
         go('s-menu');renderMenu();pushBackState();
       } else {
         pushBackState();
@@ -3075,6 +3332,7 @@ window.addEventListener('popstate', function(e){
   }
 
   // Navegació normal enrere
+  if(!parent||!document.getElementById(parent)){go(G.nick?'s-menu':'s-modes');pushBackState();return}
   go(parent);
   if(parent === 's-menu') renderMenu();
   if(parent === 's-sala-menu') renderSalaMenu();
@@ -3184,7 +3442,7 @@ pushBackState();
     <p style="margin-bottom:12px;color:var(--text)"><strong>Resum ràpid:</strong> CançoNet és un projecte personal sense ànim de lucre. No venem les teves dades. No fem servir Google Analytics, Facebook Pixel ni publicitat de tercers.</p>
 
     <h3 style="color:var(--text);margin:14px 0 6px;font-size:1rem">Quines dades guardem?</h3>
-    <p style="margin-bottom:10px">• <strong>Correu electrònic:</strong> per al login amb codi OTP. Mai el compartim.<br>• <strong>Nick i zona:</strong> els que tu introdueixes al primer accés.<br>• <strong>Puntuacions i partides:</strong> per als rànquings i estadístiques.<br>• <strong>Telemetria del joc:</strong> quins modes juges, on abandones, etc. (anonim).</p>
+    <p style="margin-bottom:10px">• <strong>Correu electrònic:</strong> per al login amb codi OTP. Mai el compartim.<br>• <strong>Nick i zona:</strong> els que tu introdueixes al primer accés.<br>• <strong>Puntuacions i partides:</strong> per als rànquings i estadístiques.<br>• <strong>Telemetria del joc:</strong> modes, puntuacions i punts d’abandonament associats al teu àlies. Quan comences una partida amb el consentiment desat, també es pot registrar el canal d’entrada i si hi has arribat des del repte exprés. Les respostes del repte exprés queden al dispositiu.</p>
 
     <h3 style="color:var(--text);margin:14px 0 6px;font-size:1rem">On es guarden?</h3>
     <p style="margin-bottom:10px">A Supabase (servidors europeus) amb encriptació en trànsit i Row-Level Security activat.</p>
@@ -4551,8 +4809,8 @@ function skipBonus(){
 </script>
 
 <!-- Modal report cançó -->
-<div id="modal-report" class="modal hide" onclick="if(event.target===this)this.classList.add('hide')">
-  <div class="modal-card" style="max-width:420px">
+<div id="modal-report" role="dialog" aria-modal="true" aria-label="Informar d’un problema" class="modal-overlay hide" onclick="if(event.target===this)this.classList.add('hide')">
+  <div class="modal-box" style="max-width:420px">
     <div style="font-size:1.25rem;font-weight:900;margin-bottom:2px">🚩 Informar d'un problema</div>
     <div class="muted" id="rep-song" style="font-size:.82rem;margin-bottom:12px"></div>
     <div id="rep-opts" style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px">

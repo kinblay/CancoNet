@@ -1,0 +1,679 @@
+[
+  {
+    "id": 6,
+    "dz": 98128702,
+    "t": "Sense tu",
+    "a": "Teràpia de Shock",
+    "old": 2011,
+    "y": 2008,
+    "font": "https://www.enderrock.cat/disc/756/escapa/amb"
+  },
+  {
+    "id": 12,
+    "dz": 3250714091,
+    "t": "In the Night",
+    "a": "Oques Grasses",
+    "old": 2023,
+    "y": 2019,
+    "font": "https://www.enderrock.cat/disc/7678/fans-sol"
+  },
+  {
+    "id": 13,
+    "dz": 3250733821,
+    "t": "Vull estar amb tu",
+    "a": "Els Catarres",
+    "old": 2020,
+    "y": 2013,
+    "font": "https://www.enderrock.cat/disc/3592/postals"
+  },
+  {
+    "id": 14,
+    "dz": 11513142,
+    "t": "Al mar",
+    "a": "Manel",
+    "old": 2013,
+    "y": 2008,
+    "font": "https://www.enderrock.cat/disc/3152/millors-professors-europeus"
+  },
+  {
+    "id": 20,
+    "dz": 3687560,
+    "t": "Camals mullats",
+    "a": "La Gossa Sorda",
+    "old": 2003,
+    "y": 2008,
+    "font": "https://www.enderrock.cat/disc/753/sao"
+  },
+  {
+    "id": 1002,
+    "dz": 3234560331,
+    "t": "Petar-ho",
+    "a": "Oques Grasses",
+    "hold": "Reserva del disc A tope amb la vida",
+    "evidence": "https://www.enderrock.cat/disc/8930/tope-amb-vida"
+  },
+  {
+    "id": 1003,
+    "dz": 3250729491,
+    "t": "Sta guai",
+    "a": "Oques Grasses",
+    "hold": "Reserva del disc Fans del sol",
+    "evidence": "https://www.enderrock.cat/disc/7678/fans-sol"
+  },
+  {
+    "id": 1004,
+    "dz": 3234560241,
+    "t": "Elefants",
+    "a": "Oques Grasses",
+    "old": 2016,
+    "y": 2021,
+    "font": "https://www.enderrock.cat/disc/8930/tope-amb-vida"
+  },
+  {
+    "id": 1005,
+    "dz": 3250729481,
+    "t": "Serem ocells",
+    "a": "Oques Grasses",
+    "old": 2024,
+    "y": 2019,
+    "font": "https://www.enderrock.cat/disc/7678/fans-sol"
+  },
+  {
+    "id": 1008,
+    "dz": 10114437,
+    "t": "El tren de mitjanit",
+    "a": "Sau",
+    "old": 2011,
+    "y": 1991,
+    "font": "https://www.enderrock.cat/disc/5040/mes-gran-dels-pecadors"
+  },
+  {
+    "id": 1009,
+    "dz": 1434767562,
+    "t": "Envia'm un àngel",
+    "a": "Sau",
+    "old": 2013,
+    "y": 1990,
+    "font": "https://www.enderrock.cat/disc/5039/quina-nit"
+  },
+  {
+    "id": 1013,
+    "dz": 3214654761,
+    "t": "Vespre",
+    "a": "Els Pets",
+    "old": 2025,
+    "y": 1989,
+    "font": "https://www.enderrock.cat/disc/4689/pets"
+  },
+  {
+    "id": 1014,
+    "dz": 10987405,
+    "t": "Pau",
+    "a": "Els Pets",
+    "old": 2008,
+    "y": 2004,
+    "font": "https://www.enderrock.cat/disc/1658/agost-cd"
+  },
+  {
+    "id": 1015,
+    "dz": 3214654781,
+    "t": "S'ha acabat",
+    "a": "Els Pets",
+    "old": 2025,
+    "y": 1991,
+    "font": "https://www.enderrock.cat/disc/4690/calla-balla"
+  },
+  {
+    "id": 1016,
+    "dz": 11533017,
+    "t": "Tarragona m'esborrona",
+    "a": "Els Pets",
+    "old": 2008,
+    "y": 1991,
+    "font": "https://www.enderrock.cat/disc/4690/calla-balla"
+  },
+  {
+    "id": 1017,
+    "dz": 10987404,
+    "t": "Agost",
+    "a": "Els Pets",
+    "old": 2008,
+    "y": 2004,
+    "font": "https://www.enderrock.cat/disc/1658/agost-cd"
+  },
+  {
+    "id": 1018,
+    "dz": 3214654791,
+    "t": "Jo vull ser rei",
+    "a": "Els Pets",
+    "old": 2025,
+    "y": 1994,
+    "font": "https://www.enderrock.cat/disc/4693/brut/natural"
+  },
+  {
+    "id": 1019,
+    "dz": 10866259,
+    "t": "Bona nit",
+    "a": "Els Pets",
+    "old": 2008,
+    "y": 1997,
+    "font": "https://www.enderrock.cat/disc/4695/bon/dia"
+  },
+  {
+    "id": 1020,
+    "dz": 3904017331,
+    "t": "Camins",
+    "a": "Sopa de Cabra",
+    "old": 1991,
+    "y": 2001,
+    "font": "https://www.enderrock.cat/disc/1173/plou-fa-sol",
+    "hold": "Segona versió de Camins de Sopa de Cabra. Es conserva l’ID 8 per jugar."
+  },
+  {
+    "id": 1021,
+    "dz": 2976297281,
+    "t": "El far del sud",
+    "a": "Sopa de Cabra",
+    "old": null,
+    "y": 1998,
+    "font": "https://www.enderrock.cat/disc/5057/nou"
+  },
+  {
+    "id": 1024,
+    "dz": 577787312,
+    "t": "Podré tornar enrere",
+    "a": "Sopa de Cabra",
+    "old": null,
+    "y": 1991,
+    "font": "https://www.enderrock.cat/disc/5052/ben-endins"
+  },
+  {
+    "id": 1025,
+    "dz": 78944354,
+    "t": "Mai trobaràs",
+    "a": "Sopa de Cabra",
+    "old": 2010,
+    "y": 1990,
+    "font": "https://www.enderrock.cat/disc/5050/roda"
+  },
+  {
+    "id": 1028,
+    "dz": 99150450,
+    "t": "Tornarem",
+    "a": "Lax'n'Busto",
+    "old": null,
+    "y": 2008,
+    "font": "https://www.enderrock.cat/noticia/31583/millors-cancons-dels-40-anys-lax-busto"
+  },
+  {
+    "id": 1029,
+    "dz": 10996130,
+    "t": "La meva terra és el mar",
+    "a": "Lax'n'Busto",
+    "old": 1995,
+    "y": 1998,
+    "font": "https://www.enderrock.cat/noticia/27825/abril-tal-dia-avui-es-va-publicar-disc-contenia-meva-terra-mar"
+  },
+  {
+    "id": 1030,
+    "dz": 99150466,
+    "t": "Tinc fam de tu",
+    "a": "Lax'n'Busto",
+    "old": null,
+    "y": 1989,
+    "font": "https://www.enderrock.cat/noticia/31583/millors-cancons-dels-40-anys-lax-busto"
+  },
+  {
+    "id": 1031,
+    "dz": 11137617,
+    "t": "Miami Beach",
+    "a": "Lax'n'Busto",
+    "old": 2008,
+    "y": 1991,
+    "font": "https://www.enderrock.cat/disc/5196/lax-busto"
+  },
+  {
+    "id": 1032,
+    "dz": 99150448,
+    "t": "Més que la meva sang",
+    "a": "Lax'n'Busto",
+    "old": null,
+    "y": 1993,
+    "font": "https://www.enderrock.cat/disc/5199/qui-ets-tu"
+  },
+  {
+    "id": 1033,
+    "dz": 3238541551,
+    "t": "Bicicletes",
+    "a": "Blaumut",
+    "old": 2013,
+    "y": 2012,
+    "font": "https://www.enderrock.cat/disc/1068/turista"
+  },
+  {
+    "id": 1036,
+    "dz": 3238314731,
+    "t": "El vol de l'home ocell",
+    "a": "Sangtraït",
+    "old": 1998,
+    "y": 1988,
+    "font": "https://www.enderrock.cat/disc/5061/senyors-pedres"
+  },
+  {
+    "id": 1039,
+    "dz": 898824782,
+    "t": "Jean-Luc",
+    "a": "Els Amics de les Arts",
+    "old": 2010,
+    "y": 2009,
+    "font": "https://www.enderrock.cat/noticia/26646/setembre-tal-dia-avui-amics-arts-va-publicar-bed-breakfast"
+  },
+  {
+    "id": 1043,
+    "dz": 3082325541,
+    "t": "4-3-3",
+    "a": "Els Amics de les Arts",
+    "old": 2024,
+    "y": 2009,
+    "font": "https://www.enderrock.cat/noticia/26646/setembre-tal-dia-avui-amics-arts-va-publicar-bed-breakfast"
+  },
+  {
+    "id": 1057,
+    "dz": 11521569,
+    "t": "Wa Yeah!",
+    "a": "Antònia Font",
+    "old": 2008,
+    "y": 2006,
+    "font": "https://www.enderrock.cat/disc/2177/batiscafo-katiuscas"
+  },
+  {
+    "id": 1059,
+    "dz": 11521568,
+    "t": "Batiscafo Katiuscas",
+    "a": "Antònia Font",
+    "old": 2008,
+    "y": 2006,
+    "font": "https://www.enderrock.cat/disc/2177/batiscafo-katiuscas"
+  },
+  {
+    "id": 1062,
+    "dz": 3250734201,
+    "t": "Músic de carrer",
+    "a": "Txarango",
+    "old": 2012,
+    "y": 2014,
+    "font": "https://www.enderrock.cat/edr/numero15/disc/3774"
+  },
+  {
+    "id": 1064,
+    "dz": 3250734311,
+    "t": "Tant de bo",
+    "a": "Txarango",
+    "hold": "Reserva del disc Som riu",
+    "evidence": "https://www.enderrock.cat/edr/numero15/disc/3774"
+  },
+  {
+    "id": 1065,
+    "dz": 3250714131,
+    "t": "Quan tot s'enlaira",
+    "a": "Txarango",
+    "old": null,
+    "y": 2012,
+    "font": "https://music.apple.com/us/song/1804710200"
+  },
+  {
+    "id": 1066,
+    "dz": 3250734251,
+    "t": "Som Riu",
+    "a": "Txarango",
+    "hold": "Reserva del disc Som riu",
+    "evidence": "https://www.enderrock.cat/edr/numero15/disc/3774"
+  },
+  {
+    "id": 1067,
+    "dz": 3261212101,
+    "t": "Agafant l'horitzó",
+    "a": "Txarango",
+    "old": null,
+    "y": 2017,
+    "font": "https://www.enderrock.cat/noticia/15569/musics-es-preparen-octubre"
+  },
+  {
+    "id": 1079,
+    "dz": 996364892,
+    "t": "The Bright Side",
+    "a": "Stay Homas",
+    "old": null,
+    "y": 2020,
+    "font": "https://music.apple.com/us/album/the-bright-side-single/1519261090",
+    "hold": "Cal confirmar que la versió sigui en català"
+  },
+  {
+    "id": 1080,
+    "dz": 1000892472,
+    "t": "Gotta Be Patient",
+    "a": "Stay Homas",
+    "hold": "Cal confirmar que la versió sigui en català"
+  },
+  {
+    "id": 1092,
+    "dz": 3281931571,
+    "t": "Fins que arribi l'alba",
+    "a": "Els Catarres",
+    "old": null,
+    "y": 2018,
+    "font": "https://www.enderrock.cat/noticia/16424/catarres-presenten-fins-arribi-alba-avancament-seu-nou-disc"
+  },
+  {
+    "id": 1097,
+    "dz": 3220192771,
+    "t": "L'Estaca",
+    "a": "Lluís Llach",
+    "old": 2011,
+    "y": 1968,
+    "font": "https://www.lluisllach.cat/catala/singles_03.html"
+  },
+  {
+    "id": 1098,
+    "dz": 5868061,
+    "t": "País petit",
+    "a": "Lluís Llach",
+    "old": 1979,
+    "y": 1980,
+    "font": "https://www.enderrock.cat/disc/5260/verges-50"
+  },
+  {
+    "id": 1099,
+    "dz": 141830875,
+    "t": "Viatge a Ítaca",
+    "a": "Lluís Llach",
+    "old": 2007,
+    "y": 1975,
+    "font": "https://www.enderrock.cat/disc/5255/viatge-itaca"
+  },
+  {
+    "id": 1101,
+    "dz": 681457,
+    "t": "Laura",
+    "a": "Lluís Llach",
+    "old": 2002,
+    "y": 1977,
+    "font": "https://www.enderrock.cat/disc/5257/campanades-morts"
+  },
+  {
+    "id": 1105,
+    "dz": 2947986211,
+    "t": "Samarreta",
+    "a": "Gertrudis",
+    "old": null,
+    "y": 2005,
+    "font": "https://www.enderrock.cat/disc/1936/gertrudis"
+  },
+  {
+    "id": 1112,
+    "dz": 2925718311,
+    "t": "Llamas en el cielo",
+    "a": "Alfred García",
+    "hold": "Cal confirmar que la versió sigui en català"
+  },
+  {
+    "id": 1122,
+    "dz": 854450502,
+    "t": "La petita rambla del Poble Sec",
+    "a": "Cesk Freixas",
+    "old": null,
+    "y": 2010,
+    "font": "https://www.enderrock.cat/disc/59/ma-dels-qui-esperen"
+  },
+  {
+    "id": 1146,
+    "dz": 3263244441,
+    "t": "Solucions i no problemes",
+    "a": "Figa Flawas",
+    "hold": "Reserva del disc La calçotada",
+    "evidence": "https://www.enderrock.cat/edr/numero500/discos"
+  },
+  {
+    "id": 1147,
+    "dz": 3261902361,
+    "t": "Mussegu",
+    "a": "Figa Flawas",
+    "old": 2024,
+    "y": 2023,
+    "font": "https://www.enderrock.cat/noticia/25750/compte-figa-flawas-mossega-al-seu-nou-clip"
+  },
+  {
+    "id": 1148,
+    "dz": 3262102691,
+    "t": "Diabla",
+    "a": "Figa Flawas",
+    "hold": "Reserva del disc La calçotada",
+    "evidence": "https://www.enderrock.cat/edr/numero500/discos"
+  },
+  {
+    "id": 1151,
+    "dz": 3263199041,
+    "t": "4 kissus",
+    "a": "Figa Flawas",
+    "old": null,
+    "y": 2024,
+    "font": "https://www.enderrock.cat/noticia/27378/figa-flawas-viu-amor-truncat-amb-kissus"
+  },
+  {
+    "id": 1166,
+    "dz": 3263434221,
+    "t": "Ja dormiré",
+    "a": "La Fúmiga",
+    "old": null,
+    "y": 2024,
+    "font": "https://music.apple.com/us/song/1729375196"
+  },
+  {
+    "id": 1179,
+    "dz": 371584751,
+    "t": "A la muntanya",
+    "a": "Roba Estesa",
+    "hold": "Reserva del disc Descalces",
+    "evidence": "https://www.enderrock.cat/disc/5879"
+  },
+  {
+    "id": 1182,
+    "dz": 2976411891,
+    "t": "La Llei Universal",
+    "a": "Porto Bello",
+    "hold": "Reserva del disc La llei universal",
+    "evidence": "https://www.enderrock.cat/edr/numero352/disc/8725"
+  },
+  {
+    "id": 1184,
+    "dz": 2976411941,
+    "t": "Et prometo",
+    "a": "Porto Bello",
+    "hold": "Reserva del disc La llei universal",
+    "evidence": "https://www.enderrock.cat/edr/numero352/disc/8725"
+  },
+  {
+    "id": 1185,
+    "dz": 629675432,
+    "t": "Todos los días sale el sol",
+    "a": "Bongo Botrako",
+    "hold": "Cal confirmar que la versió sigui en català"
+  },
+  {
+    "id": 1186,
+    "dz": 629675462,
+    "t": "Caminante",
+    "a": "Bongo Botrako",
+    "hold": "Cal confirmar que la versió sigui en català"
+  },
+  {
+    "id": 1187,
+    "dz": 61508100,
+    "t": "Revoltosa",
+    "a": "Bongo Botrako",
+    "hold": "Cal confirmar que la versió sigui en català"
+  },
+  {
+    "id": 1188,
+    "dz": 629675482,
+    "t": "La plaça de la alegria",
+    "a": "Bongo Botrako",
+    "hold": "Cal confirmar que la versió sigui en català"
+  },
+  {
+    "id": 1710,
+    "dz": 3238314701,
+    "t": "Els senyors de les pedres",
+    "a": "Sangtraït",
+    "old": null,
+    "y": 1988,
+    "font": "https://www.enderrock.cat/disc/5061/senyors-pedres"
+  },
+  {
+    "id": 1711,
+    "dz": 3238323351,
+    "t": "Alè de mil centenars",
+    "a": "Sangtraït",
+    "hold": "Cal confirmar títol, enregistrament i idioma"
+  },
+  {
+    "id": 1712,
+    "dz": 986616142,
+    "t": "Maria Hernández",
+    "a": "La Troba Kung-Fú",
+    "hold": "Cal confirmar títol, enregistrament i idioma"
+  },
+  {
+    "id": 1713,
+    "dz": 494589332,
+    "t": "La cançó del lladre",
+    "a": "La Troba Kung-Fú",
+    "old": null,
+    "y": 2006,
+    "font": "https://www.enderrock.cat/noticia/23318/15-anys-rumba-lladre"
+  },
+  {
+    "id": 1714,
+    "dz": 134570807,
+    "t": "Sola",
+    "a": "Gossos",
+    "old": null,
+    "y": 2001,
+    "font": "https://www.enderrock.cat/disc/1125/cares"
+  },
+  {
+    "id": 1715,
+    "dz": 96001806,
+    "t": "Temerario",
+    "a": "Itaca Band",
+    "old": null,
+    "y": 2015,
+    "font": "https://music.apple.com/us/song/971271731",
+    "hold": "Cal confirmar que la versió sigui en català"
+  },
+  {
+    "id": 1716,
+    "dz": 1637330652,
+    "t": "10 minuts",
+    "a": "Miki Núñez",
+    "hold": "Cal confirmar títol, enregistrament i idioma"
+  },
+  {
+    "id": 1717,
+    "dz": 1947713277,
+    "t": "Tu Juru Ju",
+    "a": "Julieta",
+    "old": null,
+    "y": 2021,
+    "font": "https://www.enderrock.cat/noticia/22985/julieta-es-desdobla-recerca-ella-mateixa"
+  },
+  {
+    "id": 1718,
+    "dz": 2564129722,
+    "t": "Lokura",
+    "a": "Julieta",
+    "old": null,
+    "y": 2023,
+    "font": "https://music.apple.com/us/album/lokura-single/1719003938"
+  },
+  {
+    "id": 1719,
+    "dz": 2804595042,
+    "t": "Full Romance",
+    "a": "Julieta",
+    "old": null,
+    "y": 2024,
+    "font": "https://music.apple.com/us/album/full-romance-single/1746706495"
+  },
+  {
+    "id": 1720,
+    "dz": 3250706351,
+    "t": "Eres un temazo",
+    "a": "Suu",
+    "old": null,
+    "y": 2020,
+    "font": "https://music.apple.com/us/album/eres-un-temazo-single/1804719590",
+    "hold": "Cal confirmar que la versió sigui en català"
+  },
+  {
+    "id": 1721,
+    "dz": 3250714951,
+    "t": "Natural",
+    "a": "Suu",
+    "hold": "Cal confirmar títol, enregistrament i idioma"
+  },
+  {
+    "id": 1722,
+    "dz": 3238311291,
+    "t": "Nota de veu",
+    "a": "Suu",
+    "hold": "Cal confirmar títol, enregistrament i idioma"
+  },
+  {
+    "id": 1723,
+    "dz": 3261491221,
+    "t": "Jugular",
+    "a": "TRIQUELL",
+    "old": null,
+    "y": 2023,
+    "font": "https://www.enderrock.cat/disc/9871"
+  },
+  {
+    "id": 1724,
+    "dz": 3261710941,
+    "t": "CBD i espardenyes",
+    "a": "TRIQUELL",
+    "old": null,
+    "y": 2023,
+    "font": "https://www.enderrock.cat/disc/9871"
+  },
+  {
+    "id": 1725,
+    "dz": 3262006051,
+    "t": "Road Trip",
+    "a": "TRIQUELL",
+    "old": null,
+    "y": 2023,
+    "font": "https://www.enderrock.cat/disc/9871",
+    "hold": "Reserva del disc Entre fluids",
+    "evidence": "https://www.enderrock.cat/disc/9871"
+  },
+  {
+    "id": 1726,
+    "dz": 3263199011,
+    "t": "Fums",
+    "a": "TRIQUELL",
+    "old": null,
+    "y": 2023,
+    "font": "https://music.apple.com/us/song/1719785266"
+  },
+  {
+    "id": 1727,
+    "dz": 3266472981,
+    "t": "Som",
+    "a": "Koers",
+    "old": null,
+    "y": 2020,
+    "font": "https://www.enderrock.cat/disc/8303"
+  }
+]

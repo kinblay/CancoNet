@@ -1,0 +1,242 @@
+[
+  {
+    "n": 1,
+    "song": 1016,
+    "tema": "Tarragonès",
+    "linies": [
+      "Qui canta",
+      "«Tarragona",
+      "m’esborrona»?"
+    ],
+    "opcions": [
+      "Buhos",
+      "Els Pets",
+      "Lax’n’Busto"
+    ],
+    "bona": 1,
+    "pista": "Obre el disc «Calla i balla».",
+    "peu": "Tarragona, comencem a casa. Qui la reconeix només pel títol?",
+    "tag": "Tarragonès",
+    "font": "https://www.enderrock.cat/disc/4690/calla-balla"
+  },
+  {
+    "n": 2,
+    "song": 16,
+    "tema": "Alt Camp",
+    "linies": [
+      "De quina ciutat",
+      "són els",
+      "Figa Flawas?"
+    ],
+    "opcions": [
+      "Valls",
+      "Reus",
+      "Tortosa"
+    ],
+    "bona": 0,
+    "pista": "Són el duet de «La Marina sta morena».",
+    "peu": "La Marina va donar la volta al país. Saps d’on ve el duet que la va fer ballar?",
+    "tag": "Valls",
+    "font": "https://www.3cat.cat/3cat/nota-de-veu-de-16-a-17-h-02092024/audio/1216797/"
+  },
+  {
+    "n": 3,
+    "song": 2,
+    "tema": "Fusió",
+    "linies": [
+      "Quin ball sona",
+      "a «Coti x coti»",
+      "amb el reggaeton?"
+    ],
+    "opcions": [
+      "La jota",
+      "El tango",
+      "La sardana"
+    ],
+    "bona": 2,
+    "pista": "The Tyets van ajuntar aquests dos ritmes.",
+    "peu": "Segur que l’has ballada. Recordes quin ball van barrejar The Tyets amb el reggaeton?",
+    "tag": "Sardana",
+    "font": "https://www.3cat.cat/3catinfo/coti-x-coti-la-sardana-reggaeton-de-the-tyets-aconsegueix-el-disc-de-plati/noticia/3244862/"
+  },
+  {
+    "n": 4,
+    "song": 1026,
+    "tema": "Baix Penedès",
+    "linies": [
+      "Quin any va sortir",
+      "el disc «Llença’t»",
+      "de Lax’n’Busto?"
+    ],
+    "opcions": [
+      "1995",
+      "2000",
+      "2005"
+    ],
+    "bona": 1,
+    "pista": "El grup del Vendrell el va publicar el 20 d’abril.",
+    "peu": "Un viatge al Vendrell amb Lax’n’Busto. Quants anys tenies quan va sortir aquest disc?",
+    "tag": "ElVendrell",
+    "font": "https://www.enderrock.cat/noticia/25911/20-abril-tal-dia-avui-es-va-publicar-llenca-lax-busto"
+  },
+  {
+    "n": 5,
+    "song": 8,
+    "tema": "Rock català",
+    "linies": [
+      "Quina cançó obre",
+      "«Plou i fa sol»",
+      "de Sopa de Cabra?"
+    ],
+    "opcions": [
+      "Camins",
+      "L’Empordà",
+      "El far del sud"
+    ],
+    "bona": 0,
+    "pista": "És la primera pista del disc del 2001.",
+    "peu": "Hi ha qui sap un disc sencer de memòria. Tu recordes quina cançó va primera?",
+    "tag": "RockCatala",
+    "font": "https://www.enderrock.cat/disc/1173/plou-fa-sol"
+  },
+  {
+    "n": 6,
+    "song": 10,
+    "tema": "Fusió",
+    "linies": [
+      "Qui va publicar",
+      "el disc «La flama»",
+      "el 2004?"
+    ],
+    "opcions": [
+      "La Fúmiga",
+      "ZOO",
+      "Obrint Pas"
+    ],
+    "bona": 2,
+    "pista": "El primer tema també es diu «La flama».",
+    "peu": "Tres grups valencians, una sola resposta. Quin et porta als concerts del 2004?",
+    "tag": "MusicaEnValencia",
+    "font": "https://www.enderrock.cat/disc/5986/flama"
+  },
+  {
+    "n": 7,
+    "song": 1113,
+    "tema": "Baix Penedès",
+    "linies": [
+      "Quin grup de",
+      "Calafell canta",
+      "«Volcans»?"
+    ],
+    "opcions": [
+      "Buhos",
+      "Txarango",
+      "Doctor Prats"
+    ],
+    "bona": 0,
+    "pista": "«Volcans» és al disc «La gran vida».",
+    "peu": "De Calafell a la festa major. A qui enviaries aquest repte de «Volcans»?",
+    "tag": "Calafell",
+    "font": "https://www.enderrock.cat/noticia/16298/estrenem-nou-clip-buhos-volcans"
+  },
+  {
+    "n": 8,
+    "song": 3,
+    "tema": "Festivals",
+    "linies": [
+      "De qui és",
+      "«Una lluna",
+      "a l’aigua»?"
+    ],
+    "opcions": [
+      "Els Catarres",
+      "Txarango",
+      "Oques Grasses"
+    ],
+    "bona": 1,
+    "pista": "Va ser un avançament del seu tercer disc.",
+    "peu": "Un títol i ja ets de concert. Amb qui la vas cantar per primer cop?",
+    "tag": "FestesMajors",
+    "font": "https://www.enderrock.cat/noticia/14604/txarango-estrena-lluna-aigua"
+  },
+  {
+    "n": 9,
+    "song": 1,
+    "tema": "Clàssics",
+    "linies": [
+      "A quin disc de Sau",
+      "hi ha la cançó",
+      "«Boig per tu»?"
+    ],
+    "opcions": [
+      "Per la porta de servei",
+      "No puc deixar de fumar",
+      "Quina nit"
+    ],
+    "bona": 2,
+    "pista": "És la vuitena pista d’aquest disc de Sau.",
+    "peu": "Saps la cançó de memòria. I el nom del disc de Sau on va sortir?",
+    "tag": "Sau",
+    "font": "https://www.enderrock.cat/disc/5039/quina-nit"
+  },
+  {
+    "n": 10,
+    "song": 7,
+    "tema": "Pop i folk",
+    "linies": [
+      "Qui canta",
+      "«Pa amb oli",
+      "i sal»?"
+    ],
+    "opcions": [
+      "Manel",
+      "Blaumut",
+      "Ginestà"
+    ],
+    "bona": 1,
+    "pista": "La cançó forma part del disc «El turista».",
+    "peu": "Tres ingredients i un grup. Sense escoltar-ne ni un segon, ja saps qui la canta?",
+    "tag": "PopCatala",
+    "font": "https://www.enderrock.cat/disc/1068/turista"
+  },
+  {
+    "n": 11,
+    "song": 1081,
+    "tema": "Festa",
+    "linies": [
+      "Qui obre el disc",
+      "«Venim de lluny»",
+      "amb «Caminem lluny»?"
+    ],
+    "opcions": [
+      "Doctor Prats",
+      "Oques Grasses",
+      "La Fúmiga"
+    ],
+    "bona": 0,
+    "pista": "És el tercer disc de la banda de Terrassa.",
+    "peu": "Dos títols amb «lluny» i una sola banda. L’encertes abans que s’acabi el temps?",
+    "tag": "Terrassa",
+    "font": "https://www.enderrock.cat/edr/numero999/noticia/356"
+  },
+  {
+    "n": 12,
+    "song": null,
+    "tema": "Illes Balears",
+    "linies": [
+      "Qui va publicar",
+      "el disc «Alegria»",
+      "el 2002?"
+    ],
+    "opcions": [
+      "Manel",
+      "Els Pets",
+      "Antònia Font"
+    ],
+    "bona": 2,
+    "pista": "El disc comença amb «Final».",
+    "peu": "Acabem la ronda a Mallorca. Quina cançó d’aquest grup afegiries a CançoNet?",
+    "tag": "Mallorca",
+    "font": "https://www.enderrock.cat/disc/1244/alegria"
+  }
+]
